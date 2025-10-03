@@ -3149,159 +3149,163 @@ function ServicesPage({ onNavigate }: { onNavigate?: (p: PageName) => void }) {
                     id={`details-${svc.key}`}
                     className="px-5 pb-5 border-t border-gray-200 pt-4 space-y-5"
                   >
-                  <div className="grid md:grid-cols-2 gap-5">
-                    <div className="space-y-3">
+                    <div className="grid md:grid-cols-2 gap-5">
+                      <div className="space-y-3">
+                        <h4 className="text-sm font-semibold text-gray-900">
+                          At a glance
+                        </h4>
+                        <ul className="list-disc ml-5 text-sm text-gray-700 space-y-1">
+                          {svc.glance.map((g) => (
+                            <li key={g}>{g}</li>
+                          ))}
+                        </ul>
+                        <h4 className="text-sm font-semibold text-gray-900">
+                          Who it’s for
+                        </h4>
+                        <div className="flex flex-wrap gap-1.5">
+                          {svc.audiences.map((a) => (
+                            <InfoBadge key={a} label={a} />
+                          ))}
+                        </div>
+                        <h4 className="text-sm font-semibold text-gray-900">
+                          Primary outcomes
+                        </h4>
+                        <ul className="list-disc ml-5 text-sm text-gray-700 space-y-1">
+                          {svc.outcomes.map((o) => (
+                            <li key={o}>{o}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div className="space-y-3">
+                        <h4 className="text-sm font-semibold text-gray-900">
+                          What you get
+                        </h4>
+                        <ul className="list-disc ml-5 text-sm text-gray-700 space-y-1">
+                          {svc.deliverables.map((d) => (
+                            <li key={d}>{d}</li>
+                          ))}
+                        </ul>
+                        <h4 className="text-sm font-semibold text-gray-900">
+                          How we work
+                        </h4>
+                        <ol className="list-decimal ml-5 text-sm text-gray-700 space-y-1">
+                          {svc.steps.map((s, i) => (
+                            <li key={`${s}-${i}`}>{s}</li>
+                          ))}
+                        </ol>
+                        <h4 className="text-sm font-semibold text-gray-900">
+                          Relevant guidance
+                        </h4>
+                        <ul className="list-disc ml-5 text-sm text-gray-700 space-y-1">
+                          {svc.insights.map((lnk) => (
+                            <li key={lnk.title}>
+                              <a href={lnk.href} className="underline">
+                                {lnk.title}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+
+                    <Disclosure title="Original (verbatim) from our current website">
+                      <div className="prose max-w-none text-sm text-gray-700 leading-relaxed">
+                        {svc.original || (
+                          <p>Overview available upon request.</p>
+                        )}
+                      </div>
+                    </Disclosure>
+
+                    <div className="space-y-2">
                       <h4 className="text-sm font-semibold text-gray-900">
-                        At a glance
+                        FAQ
                       </h4>
-                      <ul className="list-disc ml-5 text-sm text-gray-700 space-y-1">
-                        {svc.glance.map((g) => (
-                          <li key={g}>{g}</li>
-                        ))}
-                      </ul>
-                      <h4 className="text-sm font-semibold text-gray-900">
-                        Who it’s for
-                      </h4>
-                      <div className="flex flex-wrap gap-1.5">
-                        {svc.audiences.map((a) => (
-                          <InfoBadge key={a} label={a} />
+                      <div className="space-y-2">
+                        {svc.faqs.map((f) => (
+                          <Disclosure key={f.q} title={f.q}>
+                            <p className="text-sm text-gray-700">{f.a}</p>
+                          </Disclosure>
                         ))}
                       </div>
-                      <h4 className="text-sm font-semibold text-gray-900">
-                        Primary outcomes
-                      </h4>
-                      <ul className="list-disc ml-5 text-sm text-gray-700 space-y-1">
-                        {svc.outcomes.map((o) => (
-                          <li key={o}>{o}</li>
-                        ))}
-                      </ul>
                     </div>
-                    <div className="space-y-3">
-                      <h4 className="text-sm font-semibold text-gray-900">
-                        What you get
-                      </h4>
-                      <ul className="list-disc ml-5 text-sm text-gray-700 space-y-1">
-                        {svc.deliverables.map((d) => (
-                          <li key={d}>{d}</li>
-                        ))}
-                      </ul>
-                      <h4 className="text-sm font-semibold text-gray-900">
-                        How we work
-                      </h4>
-                      <ol className="list-decimal ml-5 text-sm text-gray-700 space-y-1">
-                        {svc.steps.map((s, i) => (
-                          <li key={`${s}-${i}`}>{s}</li>
-                        ))}
-                      </ol>
-                      <h4 className="text-sm font-semibold text-gray-900">
-                        Relevant guidance
-                      </h4>
-                      <ul className="list-disc ml-5 text-sm text-gray-700 space-y-1">
-                        {svc.insights.map((lnk) => (
-                          <li key={lnk.title}>
-                            <a href={lnk.href} className="underline">
-                              {lnk.title}
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
 
-                  <Disclosure title="Original (verbatim) from our current website">
-                    <div className="prose max-w-none text-sm text-gray-700 leading-relaxed">
-                      {svc.original || <p>Overview available upon request.</p>}
-                    </div>
-                  </Disclosure>
+                    {svc.lead && (
+                      <div className="rounded-xl border border-gray-200 p-4">
+                        <p className="text-sm text-gray-700">
+                          <span className="font-semibold text-gray-900">
+                            Lead partner:
+                          </span>{" "}
+                          {svc.lead.name} · {svc.lead.office}{" "}
+                          <button
+                            onClick={() => handleCTA("talk_partner", svc.name)}
+                            className="ml-2 underline"
+                          >
+                            Talk to this partner
+                          </button>
+                        </p>
+                      </div>
+                    )}
 
-                  <div className="space-y-2">
-                    <h4 className="text-sm font-semibold text-gray-900">FAQ</h4>
-                    <div className="space-y-2">
-                      {svc.faqs.map((f) => (
-                        <Disclosure key={f.q} title={f.q}>
-                          <p className="text-sm text-gray-700">{f.a}</p>
-                        </Disclosure>
-                      ))}
+                    <div className="flex flex-wrap gap-3">
+                      <button
+                        onClick={() => handleCTA("speak_details", svc.name)}
+                        className="rounded-2xl px-5 py-3 bg-gray-900 text-white text-sm font-medium shadow-sm hover:bg-gray-800"
+                      >
+                        Speak to an Advisor
+                      </button>
+                      <a
+                        href="/corporate-profile.pdf"
+                        download
+                        className="rounded-2xl px-5 py-3 bg-white text-gray-900 ring-1 ring-gray-300 text-sm font-medium shadow-sm hover:bg-gray-50"
+                      >
+                        Download Corporate Profile (PDF)
+                      </a>
+                    </div>
+
+                    <div>
+                      <button
+                        onClick={() => {
+                          window.scrollTo({
+                            top:
+                              (document.getElementById(activeTab) as any)
+                                ?.offsetTop || 0,
+                            behavior: "smooth",
+                          });
+                        }}
+                        className="text-xs underline text-gray-700"
+                      >
+                        Back to {activeTab}
+                      </button>
                     </div>
                   </div>
-
-                  {svc.lead && (
-                    <div className="rounded-xl border border-gray-200 p-4">
-                      <p className="text-sm text-gray-700">
-                        <span className="font-semibold text-gray-900">
-                          Lead partner:
-                        </span>{" "}
-                        {svc.lead.name} · {svc.lead.office}{" "}
-                        <button
-                          onClick={() => handleCTA("talk_partner", svc.name)}
-                          className="ml-2 underline"
-                        >
-                          Talk to this partner
-                        </button>
-                      </p>
-                    </div>
-                  )}
-
-                  <div className="flex flex-wrap gap-3">
-                    <button
-                      onClick={() => handleCTA("speak_details", svc.name)}
-                      className="rounded-2xl px-5 py-3 bg-gray-900 text-white text-sm font-medium shadow-sm hover:bg-gray-800"
-                    >
-                      Speak to an Advisor
-                    </button>
-                    <a
-                      href="/corporate-profile.pdf"
-                      download
-                      className="rounded-2xl px-5 py-3 bg-white text-gray-900 ring-1 ring-gray-300 text-sm font-medium shadow-sm hover:bg-gray-50"
-                    >
-                      Download Corporate Profile (PDF)
-                    </a>
-                  </div>
-
-                  <div>
-                    <button
-                      onClick={() => {
-                        window.scrollTo({
-                          top:
-                            (document.getElementById(activeTab) as any)
-                              ?.offsetTop || 0,
-                          behavior: "smooth",
-                        });
-                      }}
-                      className="text-xs underline text-gray-700"
-                    >
-                      Back to {activeTab}
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
-          ))}
+                )}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
-    </div>
 
-    {/* Global FAQs */}
-    <Section
-      title="FAQs"
-      subtitle="Answers to common questions across our services."
-    >
-      <div className="space-y-3">
-        {globalFAQs.map((f) => (
-          <Disclosure key={f.q} title={f.q}>
-            <p className="text-sm text-gray-700">{f.a}</p>
-          </Disclosure>
-        ))}
-      </div>
-      <div className="mt-5">
-        <button
-          onClick={() => handleCTA("faq_cta")}
-          className="rounded-2xl px-5 py-3 bg-gray-900 text-white text-sm font-medium shadow-sm hover:bg-gray-800"
-        >
-          Speak to an Advisor
-        </button>
-      </div>
-    </Section>
+      {/* Global FAQs */}
+      <Section
+        title="FAQs"
+        subtitle="Answers to common questions across our services."
+      >
+        <div className="space-y-3">
+          {globalFAQs.map((f) => (
+            <Disclosure key={f.q} title={f.q}>
+              <p className="text-sm text-gray-700">{f.a}</p>
+            </Disclosure>
+          ))}
+        </div>
+        <div className="mt-5">
+          <button
+            onClick={() => handleCTA("faq_cta")}
+            className="rounded-2xl px-5 py-3 bg-gray-900 text-white text-sm font-medium shadow-sm hover:bg-gray-800"
+          >
+            Speak to an Advisor
+          </button>
+        </div>
+      </Section>
     </main>
   );
 }
