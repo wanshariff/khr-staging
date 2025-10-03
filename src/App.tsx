@@ -179,42 +179,43 @@ function Disclosure({
   );
 }
 
-function ServicesPanel({ items }: { items: ServiceItem[] }) {
-  const [active, setActive] = useState<string | null>(null);
-  return (
-    <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-      {items.map((item) => (
-        <div
-          key={item.key}
-          className={classNames(
-            "rounded-2xl border bg-white p-5 shadow-sm",
-            active === item.key ? "border-gray-900" : "border-gray-200"
-          )}
-        >
-          <div className="flex items-start justify-between gap-3">
-            <h4 className="font-semibold text-gray-900">{item.title}</h4>
-            <button
-              onClick={() =>
-                setActive((current) => (current === item.key ? null : item.key))
-              }
-              className="text-xs rounded-full px-3 py-1 ring-1 ring-gray-300 hover:bg-gray-50"
-            >
-              {active === item.key ? "Hide" : "Details"}
-            </button>
-          </div>
-          {item.excerpt && (
-            <p className="text-sm text-gray-600 mt-2">{item.excerpt}</p>
-          )}
-          {active === item.key && (
-            <div className="mt-4 text-sm text-gray-700 space-y-3">
-              {item.details}
-            </div>
-          )}
-        </div>
-      ))}
-    </div>
-  );
-}
+// Unused component - kept for potential future use
+// function ServicesPanel({ items }: { items: ServiceItem[] }) {
+//   const [active, setActive] = useState<string | null>(null);
+//   return (
+//     <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+//       {items.map((item) => (
+//         <div
+//           key={item.key}
+//           className={classNames(
+//             "rounded-2xl border bg-white p-5 shadow-sm",
+//             active === item.key ? "border-gray-900" : "border-gray-200"
+//           )}
+//         >
+//           <div className="flex items-start justify-between gap-3">
+//             <h4 className="font-semibold text-gray-900">{item.title}</h4>
+//             <button
+//               onClick={() =>
+//                 setActive((current) => (current === item.key ? null : item.key))
+//               }
+//               className="text-xs rounded-full px-3 py-1 ring-1 ring-gray-300 hover:bg-gray-50"
+//             >
+//               {active === item.key ? "Hide" : "Details"}
+//             </button>
+//           </div>
+//           {item.excerpt && (
+//             <p className="text-sm text-gray-600 mt-2">{item.excerpt}</p>
+//           )}
+//           {active === item.key && (
+//             <div className="mt-4 text-sm text-gray-700 space-y-3">
+//               {item.details}
+//             </div>
+//           )}
+//         </div>
+//       ))}
+//     </div>
+//   );
+// }
 
 function Header({
   current,
@@ -2121,7 +2122,7 @@ function PartnerModal({
   );
 }
 
-function AboutPage({ onNavigate }: { onNavigate: (page: PageName) => void }) {
+function AboutPage() {
   return (
     <main>
       <section className="bg-gradient-to-b from-gray-50 to-white border-b border-gray-200">
@@ -3649,7 +3650,7 @@ const App: React.FC = () => {
       case "Home":
         return <HomePage onNavigate={setPage} />;
       case "About":
-        return <AboutPage onNavigate={setPage} />;
+        return <AboutPage />;
       case "People":
         return <PeoplePage onNavigate={setPage} />;
       case "Services":
