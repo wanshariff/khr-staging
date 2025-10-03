@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — KHR</title>
+  <link rel="stylesheet" href="assets/css/main.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header" data-nav-open="false">
+    <div class="container">
+      <a class="brand" href="index.html">KHR</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+      <nav class="primary-nav" id="primary-navigation" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="clients.html">Clients</a></li>
+          <li><a href="career.html">Career</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+          <li class="mobile-only"><a class="cta" href="contact.html">Get in touch</a></li>
+        </ul>
+      </nav>
+      <a class="cta" href="contact.html">Get in touch</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section page-hero">
+      <div class="container">
+        <p class="eyebrow">Your feedback is important. We’re ready to help.</p>
+        <h1>Contact KHR</h1>
+      </div>
+    </section>
+
+    <section class="section contact-section">
+      <div class="container">
+        <div class="contact-form">
+          <h2>Send us a message</h2>
+          <form action="#" method="post" id="contact-form" data-contact-form>
+            <label for="contact-name">Your Name *</label>
+            <input id="contact-name" name="name" type="text" required />
+
+            <label for="contact-email">Your Email *</label>
+            <input id="contact-email" name="email" type="email" required />
+
+            <label for="contact-phone">Contact No. *</label>
+            <input id="contact-phone" name="phone" type="tel" required />
+
+            <label for="contact-subject">Subject</label>
+            <input id="contact-subject" name="subject" type="text" />
+
+            <label for="contact-message">Your Message</label>
+            <textarea id="contact-message" name="message" rows="6"></textarea>
+
+            <label for="contact-antispam">32 + 6 = ? *</label>
+            <input id="contact-antispam" name="antispam" type="text" inputmode="numeric" required />
+
+            <button class="button primary" type="submit">Send Message</button>
+          </form>
+        </div>
+
+        <div class="contact-offices" data-office-tabs>
+          <h2>Our offices</h2>
+          <div class="office-tabs" role="tablist" aria-label="KHR office locations">
+            <button class="office-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="office-kuala-lumpur" id="office-tab-kuala-lumpur" data-office-target="office-kuala-lumpur">KHR Kuala Lumpur</button>
+            <button class="office-tab" type="button" role="tab" aria-selected="false" aria-controls="office-alor-setar" id="office-tab-alor-setar" data-office-target="office-alor-setar">KHR Alor Setar</button>
+            <button class="office-tab" type="button" role="tab" aria-selected="false" aria-controls="office-melaka" id="office-tab-melaka" data-office-target="office-melaka">KHR Melaka</button>
+            <button class="office-tab" type="button" role="tab" aria-selected="false" aria-controls="office-kota-bharu" id="office-tab-kota-bharu" data-office-target="office-kota-bharu">KHR Kota Bharu</button>
+          </div>
+
+          <div class="office-panels">
+            <article class="office-card is-active" id="office-kuala-lumpur" role="tabpanel" aria-labelledby="office-tab-kuala-lumpur">
+              <h3 class="office-card__title">KHR Kuala Lumpur</h3>
+              <p><strong>Address:</strong> B-5-7, Megan Avenue II, 12 Jalan Yap Kwan Seng, 50450 Kuala Lumpur</p>
+              <p><strong>Telephone:</strong> +603 2710 7717</p>
+              <p><strong>Facsimile:</strong> +603 2710 7727</p>
+              <p><strong>Emails:</strong> <a href="mailto:khairuddin@khr.com.my">khairuddin@khr.com.my</a> · <a href="mailto:shahrul@khr.com.my">shahrul@khr.com.my</a></p>
+            </article>
+
+            <article class="office-card" id="office-alor-setar" role="tabpanel" aria-labelledby="office-tab-alor-setar" hidden>
+              <h3 class="office-card__title">KHR Alor Setar</h3>
+              <p><strong>Address:</strong> 123 &amp; 124, Tingkat 1, Kompleks Alor Setar, Lebuhraya Darul Aman, 05100 Alor Setar, Kedah</p>
+              <p><strong>Telephone:</strong> +604 733 9782</p>
+              <p><strong>Facsimile:</strong> +604 730 9353</p>
+              <p><strong>Email:</strong> <a href="mailto:razi@khr.com.my">razi@khr.com.my</a></p>
+            </article>
+
+            <article class="office-card" id="office-melaka" role="tabpanel" aria-labelledby="office-tab-melaka" hidden>
+              <h3 class="office-card__title">KHR Melaka</h3>
+              <p><strong>Address:</strong> No.20, Jalan TU 42, Taman Tasik Utama, Ayer Keroh, 75450 Melaka</p>
+              <p><strong>Telephone:</strong> +606 231 6617 / 6618</p>
+              <p><strong>Facsimile:</strong> +606 231 6619</p>
+              <p><strong>Email:</strong> <a href="mailto:arif_melaka@khr.com.my">arif_melaka@khr.com.my</a></p>
+            </article>
+
+            <article class="office-card" id="office-kota-bharu" role="tabpanel" aria-labelledby="office-tab-kota-bharu" hidden>
+              <h3 class="office-card__title">KHR Kota Bharu</h3>
+              <p><strong>Address:</strong> PT 65H-3, 1st Floor, Jalan Bayam, 15200 Kota Bharu, Kelantan</p>
+              <p><strong>Telephone:</strong> +609 748 8778</p>
+              <p><strong>Facsimile:</strong> +609 748 7887</p>
+              <p><strong>Email:</strong> <a href="mailto:kusya_kb@khr.com.my">kusya_kb@khr.com.my</a></p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-line">KHR — Business Advisors in Strategy, Assurance &amp; Taxation</p>
+      <nav aria-label="Footer navigation">
+        <ul class="footer-links">
+          <li><a href="about.html">Corporate Profile</a></li>
+          <li><a href="services.html">Our Services</a></li>
+          <li><a href="career.html">Career</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <p class="copyright">&copy; <span class="js-current-year"></span> KHR — Prototype for UX review</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
